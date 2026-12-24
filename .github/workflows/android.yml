@@ -15,25 +15,23 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.2'
-
       - name: Extract ZIP
         run: |
           mkdir source
           unzip -q InDriveRideAlert_AndroidStudio.zip -d source
 
-      - name: Add dependency
+      - name: Find Android project
         run: |
-          echo "dependencies { implementation 'androidx.core:core:1.12.0' }" >> source/app/build.gradle
+          find source -name settings.gradle -o -name settings.gradle.kts
 
       - name: Build APK
         run: |
-          cd source
+          ROOT=$(dirname "$(find source -name settings.gradle -o -name settings.gradle.kts | head -1)")
+          cd "$ROOT"
           gradle assembleDebug
 
-      - uses: actions/upload-artifact@v4
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
         with:
           name: InDriveRideAlert
-          path: source/app/build/outputs/apk/debug/app-debug.apk
+          path: source/**/build/outputs/apk/debug/*.apk
