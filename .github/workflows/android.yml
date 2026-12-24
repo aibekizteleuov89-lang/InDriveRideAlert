@@ -20,7 +20,7 @@ jobs:
           mkdir source
           unzip -q InDriveRideAlert_AndroidStudio.zip -d source
 
-      - name: Find Android project
+      - name: Find project
         run: |
           find source -name settings.gradle -o -name settings.gradle.kts
 
